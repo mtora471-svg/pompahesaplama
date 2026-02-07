@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pompa Verim Hesaplayıcı</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; }
+        h2 { color: #2c3e50; text-align: center; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #34495e; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background-color: #2980b9; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; text-align: center; font-weight: bold; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pompa Verim Hesabı</h2>
+    
+    <div class="input-group">
+        <label>Debi (Q - m³/h):</label>
+        <input type="number" id="flow" placeholder="Örn: 50">
+    </div>
+    
+    <div class="input-group">
+        <label>Basma Yüksekliği (H - m):</label>
+        <input type="number" id="head" placeholder="Örn: 30">
+    </div>
+    
+    <div class="input-group">
+        <label>Mil Gücü (P - kW):</label>
+        <input type="number" id="power" placeholder="Örn: 10">
+    </div>
+    
+    <div class="input-group">
+        <label>Sıvı Yoğunluğu (ρ - kg/m³):</label>
+        <input type="number" id="density" value="1000">
+    </div>
+
+    <button onclick="calculateEfficiency()">Hesapla</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateEfficiency() {
+        const Q = document.getElementById('flow').value;
+        const H = document.getElementById('head').value;
+        const P_shaft = document.getElementById('power').value;
+        const rho = document.getElementById('density').value;
+        const g = 9.81;
+
+        if (Q && H && P_shaft && rho) {
+            // Hidrolik Güç Hesabı (kW cinsinden)
+            // Formül: (rho * g * Q * H) / (3600 * 1000)
+            const P_hyd = (rho * g * (Q / 3600) * H) / 1000;
+            
+            // Verim Hesabı
+            const efficiency = (P_hyd / P_shaft) * 100;
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'success';
+            resultDiv.innerHTML = `Hidrolik Güç: ${P_hyd.toFixed(2)} kW <br> Pompa Verimi: %${efficiency.toFixed(2)}`;
+        } else {
+            alert("Lütfen tüm alanları doldurun!");
+        }
+    }
+</script>
+
+</body>
+</html>
